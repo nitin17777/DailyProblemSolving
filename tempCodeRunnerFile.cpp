@@ -2,31 +2,66 @@
 #define ll long long
 using namespace std;
 
-int minChanges(string s)
-{
-    int n = s.size();
-
-    //Beautiful string if we can partition it into one or more substrings such that : Each susbtring has even length and each substring contains only 0s and 1s
-
-
-    //Determine min changes required to make string 
-
-    int ans = 0;
-
-    for(int i = 0;i<n;i+=2)
-    {
-        if(s[i] !+ s[i+1])ans++;
-    }
-    return ans;
-}
-
       
 int main()
 {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
+
+    int t;
+    cin>>t;
+
+    while(t--)
+    {
+        int n,k,p;
+        cin>>n>>k>>p;
+
+        vector<int>a(n);
     
-    cout<<minChanges("1001")<<endl;
+        for(auto&x:a)cin>>x;
+
+
+        /*
+
+        ith grapefruit have ai value
+
+        Either eat ith fruit and get ai points
+        Or make juice of k fruits and gain p points 
+
+        Determine total points we can achieve
+
+
+
+        If ai > p -> eat it raw
+
+        
+        */
+
+        sort(a.begin(),a.end());
+
+        // 1,2,3,4
+
+        // start grouping from left side
+
+        //Go forward with window size of k
+
+        ll ans = 0;
+        int i=0;
+
+        for(;i+k<=n;i+=k)
+        {
+            //If points sum in window is greater than p, dismiss the window and add their individual sums instead
+
+            int windowSum = accumulate(a.begin()+i,a.begin()+i+k,0);
+
+            if(windowSum < p)ans += p;
+            else ans += windowSum;
+        }
+
+        for(;i<n;i++)ans+=a[i];
+
+        cout<<ans<<'\n';
+    }
 
     return 0;
 }
