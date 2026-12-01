@@ -13,54 +13,42 @@ int main()
 
     while(t--)
     {
-        int n,k,p;
-        cin>>n>>k>>p;
+        int n,m;
+        cin>>n>>m;
 
-        vector<int>a(n);
+
+
+        //n possible hiding spots are there and we can hide in exaclty one spot 
     
-        for(auto&x:a)cin>>x;
+        //Each detector coves segments of consecutive spots
+        //Detectors are chosen simultaneously
+        //m detectors are there
+        //Determine the number of extra detectors we need
 
-
-        /*
-
-        ith grapefruit have ai value
-
-        Either eat ith fruit and get ai points
-        Or make juice of k fruits and gain p points 
-
-        Determine total points we can achieve
+        //NO detectors are there initially
 
 
 
-        If ai > p -> eat it raw
-
-        
-        */
-
-        sort(a.begin(),a.end());
-
-        // 1,2,3,4
-
-        // start grouping from left side
-
-        //Go forward with window size of k
-
-        ll ans = 0;
-        int i=0;
-
-        for(;i+k<=n;i+=k)
+        if(n==1)
         {
-            //If points sum in window is greater than p, dismiss the window and add their individual sums instead
-
-            int windowSum = accumulate(a.begin()+i,a.begin()+i+k,0);
-
-            if(windowSum < p)ans += p;
-            else ans += windowSum;
+            cout<<0<<'\n';
+            continue;
         }
 
-        for(;i<n;i++)ans+=a[i];
+        int k = (n+1)/2;
+        
 
-        cout<<ans<<'\n';
+        cout<<k<<'\n';
+
+        //Detector i covers [i,i+k-1]
+
+        for(int i = 0;i<k;i++)
+        {
+            int l = i+1;
+            int r = i+k;
+
+            cout<<l<<" "<<r<<'\n';
+        }
     }
 
     return 0;
