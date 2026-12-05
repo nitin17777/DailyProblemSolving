@@ -58,7 +58,6 @@ string smallestStringWithSwaps(string s, vector<vector<int>>& pairs)
         mp[root].push(s[i]);
     }
 
-
     //Constructing now
     string ans = "";
 
